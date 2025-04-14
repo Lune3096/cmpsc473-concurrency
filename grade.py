@@ -124,60 +124,17 @@ point_breakdown_checkpoint = [
     (2, ["channel_test_for_too_many_wakeups"]),
     (2, ["sanitize_test_for_too_many_wakeups"]),
     (2, ["valgrind_test_for_too_many_wakeups"]),
-]
 
-point_breakdown_final = [
-    # Basic (59 pts)
-    (2, ["make"]),
-    (1, ["channel_test_initialization"]),
-    (1, ["sanitize_test_initialization"]),
-    (1, ["valgrind_test_initialization"]),
-    (1, ["channel_test_free"]),
-    (1, ["sanitize_test_free"]),
-    (1, ["valgrind_test_free"]),
-    (1, ["channel_test_send_correctness"]),
-    (1, ["sanitize_test_send_correctness"]),
-    (1, ["valgrind_test_send_correctness"]),
-    (1, ["channel_test_receive_correctness"]),
-    (1, ["sanitize_test_receive_correctness"]),
-    (1, ["valgrind_test_receive_correctness"]),
-    (1, ["channel_test_non_blocking_send"]),
-    (1, ["sanitize_test_non_blocking_send"]),
-    (1, ["valgrind_test_non_blocking_send"]),
-    (1, ["channel_test_non_blocking_receive"]),
-    (1, ["sanitize_test_non_blocking_receive"]),
-    (1, ["valgrind_test_non_blocking_receive"]),
-    (2, ["channel_test_multiple_channels"]),
-    (2, ["sanitize_test_multiple_channels"]),
-    (2, ["valgrind_test_multiple_channels"]),
-    (2, ["channel_test_overall_send_receive"]),
-    (2, ["sanitize_test_overall_send_receive"]),
-    (2, ["valgrind_test_overall_send_receive"]),
-    (5, ["channel_test_stress_send_recv"]),
-    (5, ["sanitize_test_stress_send_recv"]),
-    (5, ["valgrind_test_stress_send_recv"]),
-    (1, ["channel_test_response_time"]),
-    (1, ["sanitize_test_response_time"]),
-    (1, ["valgrind_test_response_time"]),
-    (1, ["channel_test_cpu_utilization_send"]),
-    (1, ["sanitize_test_cpu_utilization_send"]),
-    (1, ["valgrind_test_cpu_utilization_send"]),
-    (1, ["channel_test_cpu_utilization_receive"]),
-    (1, ["sanitize_test_cpu_utilization_receive"]),
-    (1, ["valgrind_test_cpu_utilization_receive"]),
-    (1, ["channel_test_for_too_many_wakeups"]),
-    (1, ["sanitize_test_for_too_many_wakeups"]),
-    (1, ["valgrind_test_for_too_many_wakeups"]),
-
-    # Close (30 pts)
+        # Close (30 pts)
     (5, ["channel_test_channel_close_with_send"]),
     (5, ["channel_test_channel_close_with_receive"]),
     (5, ["sanitize_test_channel_close_with_send"]),
     (5, ["sanitize_test_channel_close_with_receive"]),
     (5, ["valgrind_test_channel_close_with_send"]),
     (5, ["valgrind_test_channel_close_with_receive"]),
+]
 
-    # Select (111 pts)
+point_breakdown_final = [
     (2, ["channel_test_select"]),
     (2, ["sanitize_test_select"]),
     (2, ["valgrind_test_select"]),
