@@ -334,4 +334,4 @@ def grade():
 
 if __name__ == "__main__":
     score_checkpoint, total_possible_checkpoint, score_final, total_possible_final = grade()
-    print(f"Score: Final Score: {score_checkpoint} / {total_possible_checkpoint}, Bonus points (not counted for final score): {score_final-score_checkpoint} / {total_possible_final-total_possible_checkpoint}")
+    print(f"Score: Final Score: {score_checkpoint} / {total_possible_checkpoint}, Bonus points (not counted for final score): {score_final} / {total_possible_final}")
