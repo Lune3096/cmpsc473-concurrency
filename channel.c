@@ -4,7 +4,13 @@
 channel_t* channel_create(size_t size)
 {
     /* IMPLEMENT THIS */
-    return NULL;
+
+    // Creates channel struct with buffer of provided size and mutex lock
+    channel_t* channel = (channel_t*)malloc(sizeof(channel_t));
+    channel->buffer = buffer_create(size);
+    pthread_mutex_init(&(channel->mutex), NULL); // If this doesn't work, remove inner parenthesis
+
+    return channel;
 }
 
 // Writes data to the given channel
@@ -16,6 +22,8 @@ channel_t* channel_create(size_t size)
 enum channel_status channel_send(channel_t *channel, void* data)
 {
     /* IMPLEMENT THIS */
+
+
     return SUCCESS;
 }
 

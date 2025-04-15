@@ -30,6 +30,8 @@ typedef struct {
 
     /* ADD ANY STRUCT ENTRIES YOU NEED HERE */
     /* IMPLEMENT THIS */
+
+    pthread_mutex_t mutex;
 } channel_t;
 
 // Defines channel list structure for channel_select function
