@@ -82,6 +82,10 @@ enum channel_status channel_close(channel_t* channel)
 enum channel_status channel_destroy(channel_t* channel)
 {
     /* IMPLEMENT THIS */
+
+    buffer_free(channel->buffer);
+    free(channel);
+
     return SUCCESS;
 }
 
