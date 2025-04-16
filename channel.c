@@ -27,19 +27,19 @@ enum channel_status channel_send(channel_t *channel, void* data)
 {
     /* IMPLEMENT THIS */
 
-    /*
     // If channel is closed
     if (channel->status == -1) {
         return CLOSED_ERROR;
     }
     
     pthread_mutex_lock(&(channel->mutex)); // Lock the channel
-
+    /*
     // Waits until there is enough space in the channel for data
     while (buffer_current_size(channel->buffer) >= buffer_capacity(channel->buffer)) {
         pthread_cond_wait(&(channel->write), &(channel->mutex));
     }
-    
+    */
+
     // If an error occured, unlock channel and return generic_error
     if (buffer_add(channel->buffer, data) == BUFFER_ERROR) {
         pthread_mutex_unlock(&(channel->mutex));
@@ -49,7 +49,6 @@ enum channel_status channel_send(channel_t *channel, void* data)
     pthread_cond_signal(&(channel->read));
 
     pthread_mutex_unlock(&(channel->mutex)); // Unlock the channel
-    */
     return SUCCESS;
 }
 
@@ -62,6 +61,21 @@ enum channel_status channel_send(channel_t *channel, void* data)
 enum channel_status channel_receive(channel_t* channel, void** data)
 {
     /* IMPLEMENT THIS */
+
+    // If channel is closed
+    if (channel->status == -1) {
+        return CLOSED_ERROR;
+    }
+
+    pthread_mutex_lock(&(channel->mutex)); // Lock the channel
+
+    // If an error occured, unlock channel and return generic_error
+    if (buffer_remove(channel->buffer, data) == BUFFER_ERROR) {
+        pthread_mutex_unlock(&(channel->mutex));
+        return GENERIC_ERROR;
+    }
+
+    pthread_mutex_unlock(&(channel->mutex));
     return SUCCESS;
 }
 
@@ -120,8 +134,11 @@ enum channel_status channel_destroy(channel_t* channel)
     if (channel->status == 0) {
         return DESTROY_ERROR;
     }
-    
+
     buffer_free(channel->buffer);
+    pthread_mutex_destroy(&(channel->mutex));
+    pthread_cond_destroy(&(channel->read));
+    pthread_cond_destroy(&(channel->write));
     free(channel);
 
     return SUCCESS;
