@@ -8,7 +8,11 @@ channel_t* channel_create(size_t size)
     // Creates channel struct with buffer of provided size and mutex lock
     channel_t* channel = (channel_t*)malloc(sizeof(channel_t));
     channel->buffer = buffer_create(size);
-    pthread_mutex_init(&(channel->mutex), NULL); // If this doesn't work, remove inner parenthesis
+    pthread_mutex_init(&(channel->mutex), NULL);
+    channel->status = 0;
+    pthread_cond_init(&(channel->write), NULL);
+    pthread_cond_init(&(channel->read), NULL);
+    
 
     return channel;
 }
@@ -23,7 +27,29 @@ enum channel_status channel_send(channel_t *channel, void* data)
 {
     /* IMPLEMENT THIS */
 
+    /*
+    // If channel is closed
+    if (channel->status == -1) {
+        return CLOSED_ERROR;
+    }
+    
+    pthread_mutex_lock(&(channel->mutex)); // Lock the channel
 
+    // Waits until there is enough space in the channel for data
+    while (buffer_current_size(channel->buffer) >= buffer_capacity(channel->buffer)) {
+        pthread_cond_wait(&(channel->write), &(channel->mutex));
+    }
+    
+    // If an error occured, unlock channel and return generic_error
+    if (buffer_add(channel->buffer, data) == BUFFER_ERROR) {
+        pthread_mutex_unlock(&(channel->mutex));
+        return GENERIC_ERROR;
+    }
+
+    pthread_cond_signal(&(channel->read));
+
+    pthread_mutex_unlock(&(channel->mutex)); // Unlock the channel
+    */
     return SUCCESS;
 }
 
@@ -71,6 +97,13 @@ enum channel_status channel_non_blocking_receive(channel_t* channel, void** data
 enum channel_status channel_close(channel_t* channel)
 {
     /* IMPLEMENT THIS */
+
+    // If channel is already closed
+    if (channel->status == -1) {
+        return CLOSED_ERROR;
+    }
+
+    channel->status = -1;
     return SUCCESS;
 }
 
@@ -83,6 +116,11 @@ enum channel_status channel_destroy(channel_t* channel)
 {
     /* IMPLEMENT THIS */
 
+    // If channel is open
+    if (channel->status == 0) {
+        return DESTROY_ERROR;
+    }
+    
     buffer_free(channel->buffer);
     free(channel);
 

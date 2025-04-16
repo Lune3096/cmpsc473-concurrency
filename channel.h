@@ -31,7 +31,10 @@ typedef struct {
     /* ADD ANY STRUCT ENTRIES YOU NEED HERE */
     /* IMPLEMENT THIS */
 
-    pthread_mutex_t mutex;
+    pthread_mutex_t mutex; // Mutex lock for channel
+    int status; // 0 for open, -1 for closed
+    pthread_cond_t write; // Conditional variable used to notify when space has been freed in channel for writing
+    pthread_cond_t read; // Conditional variable used to notify when there is data to read from channel
 } channel_t;
 
 // Defines channel list structure for channel_select function
