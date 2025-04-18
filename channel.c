@@ -176,10 +176,13 @@ enum channel_status channel_close(channel_t* channel)
         return CLOSED_ERROR;
     }
 
+    pthread_mutex_lock(&(channel->mutex));
     // Sets channel status to closed and immediately signals all blocking send/recieve/selects to check if channel is closed
     channel->status = -1;
     pthread_cond_broadcast(&(channel->write));
     pthread_cond_broadcast(&(channel->read));
+
+    pthread_mutex_unlock(&(channel->mutex));
     return SUCCESS;
 }
 
