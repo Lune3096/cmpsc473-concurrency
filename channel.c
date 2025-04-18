@@ -12,7 +12,6 @@ channel_t* channel_create(size_t size)
     channel->status = 0;
     pthread_cond_init(&(channel->write), NULL);
     pthread_cond_init(&(channel->read), NULL);
-    
 
     return channel;
 }
@@ -33,12 +32,11 @@ enum channel_status channel_send(channel_t *channel, void* data)
     }
     
     pthread_mutex_lock(&(channel->mutex)); // Lock the channel
-    /*
-    // Waits until there is enough space in the channel for data
-    while (buffer_current_size(channel->buffer) >= buffer_capacity(channel->buffer)) {
+
+    // While buffer is full, wait
+    while (buffer_current_size(channel->buffer) == buffer_capacity(channel->buffer)) {
         pthread_cond_wait(&(channel->write), &(channel->mutex));
     }
-    */
 
     // If an error occured, unlock channel and return generic_error
     if (buffer_add(channel->buffer, data) == BUFFER_ERROR) {
@@ -46,7 +44,7 @@ enum channel_status channel_send(channel_t *channel, void* data)
         return GENERIC_ERROR;
     }
 
-    pthread_cond_signal(&(channel->read));
+    pthread_cond_signal(&(channel->read)); // Signal that there is data in buffer
 
     pthread_mutex_unlock(&(channel->mutex)); // Unlock the channel
     return SUCCESS;
@@ -69,11 +67,18 @@ enum channel_status channel_receive(channel_t* channel, void** data)
 
     pthread_mutex_lock(&(channel->mutex)); // Lock the channel
 
+    // While buffer is empty, wait
+    while (buffer_current_size(channel->buffer) == 0) {
+        pthread_cond_wait(&(channel->read), &(channel->mutex));
+    }
+
     // If an error occured, unlock channel and return generic_error
     if (buffer_remove(channel->buffer, data) == BUFFER_ERROR) {
         pthread_mutex_unlock(&(channel->mutex));
         return GENERIC_ERROR;
     }
+
+    pthread_cond_signal(&(channel->write));
 
     pthread_mutex_unlock(&(channel->mutex));
     return SUCCESS;
